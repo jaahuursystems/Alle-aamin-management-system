@@ -19,7 +19,7 @@ with sync_playwright() as p:
     page.click('#jcredit'); page.wait_for_selector('.jov .jwa')
     href = page.get_attribute('.jov .jwa', 'href'); assert href.startswith('https://wa.me/252633051018'), href
     assert page.get_attribute('.jov .jcall', 'href') == 'tel:+252633051018'
-    assert 'Zakariye Xariir Jaahuur' in page.inner_text('.jov') and 'FOUNDER' in page.inner_text('.jov')
+    assert 'Zakariye Xariir Jaahuur' in page.inner_text('.jov') and 'FOUNDER' in page.inner_text('.jov') and 'Omar Abdirahman Omar' in page.inner_text('.jov') and 'LEAD PROGRAMMER' in page.inner_text('.jov') and page.locator('.jov .jsup .jwa').count() == 1
     page.wait_for_function("document.querySelector('.jov .jmk').naturalWidth > 50")
     page.screenshot(path='/tmp/shots/own-05-maker-login.png'); page.click('.jov .jx'); assert page.locator('.jov').count() == 0
     page.screenshot(path='/tmp/shots/own-06-login-credit.png'); ok('login: Jaahuur credit opens the Built-by page, WhatsApp and call links right')
@@ -45,7 +45,7 @@ with sync_playwright() as p:
     page.goto(BASE + '/#more'); page.wait_for_selector('.jli'); page.screenshot(path='/tmp/shots/own-07-more.png', full_page=True)
     page.click('.jli'); page.wait_for_selector('#main .jwa'); assert page.url.endswith('#maker')
     assert 'Waxaa sameeyey' in page.inner_text('#top') or 'Built by' in page.inner_text('#top')
-    page.wait_for_function("document.querySelector('#main .jmk').naturalWidth > 50 && document.querySelector('#main .jav img').naturalWidth > 100"); page.wait_for_timeout(400)
+    page.wait_for_function("document.querySelector('#main .jmk').naturalWidth > 50 && [...document.querySelectorAll('#main .jav img')].every(i => i.naturalWidth > 100)"); page.wait_for_timeout(400)
     page.screenshot(path='/tmp/shots/own-08-maker.png', full_page=True); ok('More: Jaahuur card opens the Built-by page')
     b.close()
 print('console errors:', errors or 'none'); print(n[0], 'steps passed')

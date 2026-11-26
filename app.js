@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   const CFG = window.POS_CONFIG || window.SAADO_CONFIG || {};
-  const APP_VERSION = '1.0.0';
+  const APP_VERSION = '1.0.1';
   const KEY = (CFG.APP_KEY || 'pos') + '_';   // every saved item starts with this, so two shops' apps on one web address never mix
   const TZ = 'Africa/Mogadishu';
 
@@ -491,17 +491,26 @@
 
 
   /* ---------------- who built this app (Jaahuur & Co.) ---------------- */
-  const MAKER = { company: 'Jaahuur & Co.', founder: 'Zakariye Xariir Jaahuur', phone: '063 305 1018', intl: '252633051018' };
+  const MAKER = { company: 'Jaahuur & Co.', phone: '063 305 1018', intl: '252633051018',
+    team: [{ name: 'Zakariye Xariir Jaahuur', role: 'FOUNDER & CEO', photo: 'icons/founder.jpg' },
+           { name: 'Omar Abdirahman Omar', role: 'CFO & LEAD PROGRAMMER', photo: 'icons/team-omar.jpg' }] };
   const WA_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg>';
   function makerHTML() {
-    const msg = encodeURIComponent(t('Hello Jaahuur & Co., I saw your work on {app} and I want a system for my business.', { app: brand().name }));
+    const wa = m => `https://wa.me/${MAKER.intl}?text=${encodeURIComponent(m)}`;
+    const newMsg = t('Hello Jaahuur & Co., I saw your work on {app} and I want a system for my business.', { app: brand().name });
+    const supMsg = t('Hello Jaahuur & Co., this is {app}. I have a question / feedback about our system.', { app: brand().name });
     const arcs = [260, 360, 470, 590].map(s => `<span class="jarc" style="width:${s}px;height:${s}px;margin-left:-${s / 2}px;top:${150 - s / 2}px"></span>`).join('');
     return `<div class="jmaker"><div class="jhero">${arcs}<img class="jmk" src="icons/jaahuur-mark.png" alt="Jaahuur & Co.">
       <div class="jwm">JAAHUUR<i>&amp;</i><span>Co.</span></div><div class="jln"></div><div class="jtg">BUILDING WHAT LASTS</div></div>
-      <div class="jcard"><div class="jav"><img src="icons/founder.jpg" alt="${esc(MAKER.founder)}"></div><h2>${esc(MAKER.founder)}</h2><div class="jrole">FOUNDER &amp; CEO</div>
+      <div class="jcard"><div class="jteam">${MAKER.team.map(m => `<div class="jp"><div class="jav"><img src="${m.photo}" alt="${esc(m.name)}"></div><h2>${esc(m.name)}</h2><div class="jrole">${esc(m.role).replace('&amp;', '&amp;<wbr>')}</div></div>`).join('')}</div>
       <div class="jpills"><span>SYSTEMS</span><span>ASSURANCE</span><span>GROWTH</span></div>
+      <div class="jsec">${esc(t('NEW CLIENTS'))}</div>
       <p>${esc(t('This app was built by'))} <b>${esc(MAKER.company)}</b><br>${esc(t('Want a system like this for your business? Get in touch.'))}</p>
-      <a class="jwa" href="https://wa.me/${MAKER.intl}?text=${msg}" target="_blank" rel="noopener">${WA_SVG}${esc(t('Message on WhatsApp'))}</a>
+      <a class="jwa" href="${wa(newMsg)}" target="_blank" rel="noopener">${WA_SVG}${esc(t('Message on WhatsApp'))}</a>
+      <a class="jcall" href="tel:+${MAKER.intl}">${icon('phone')}${esc(t('Call'))} · ${esc(MAKER.phone)}</a></div>
+      <div class="jcard jsup"><div class="jsh"><span class="jsi">${icon('okcircle')}</span><div><div class="jsec" style="margin:0">${esc(t('OUR CLIENTS'))}</div><b>${esc(t('Already using a system from us?'))}</b></div></div>
+      <p>${esc(t('Questions, feedback, a problem to fix, or want to add more to your system? Contact us on {p} — we are here to help.', { p: MAKER.phone }))}</p>
+      <a class="jwa" href="${wa(supMsg)}" target="_blank" rel="noopener">${WA_SVG}${esc(t('WhatsApp support'))}</a>
       <a class="jcall" href="tel:+${MAKER.intl}">${icon('phone')}${esc(t('Call'))} · ${esc(MAKER.phone)}</a></div>
       <div class="jfoot">© ${new Date().getFullYear()} ${esc(MAKER.company)}</div></div>`;
   }

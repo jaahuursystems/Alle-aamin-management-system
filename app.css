@@ -454,3 +454,15 @@ input.sw:checked { background: var(--navy); } input.sw:checked::after { left: 21
 .brow .right { text-align: right; }
 .brow.bw { background: #FFF6E3; } .brow.bx { background: #FDECEC; }
 .brow.bx .small b, .brow.bx .small { color: #B42323; }
+/* Built-by page: team of two + support for existing clients */
+.jteam { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.jteam .jav { width: 96px; height: 96px; margin: -70px auto 10px; }
+.jteam h2 { font-size: 15.5px; line-height: 1.25; }
+.jteam .jrole { font-size: 10.5px; letter-spacing: .1em; line-height: 1.35; }
+.jcard .jpills { margin-top: 14px; }
+.jsec { font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--jc); margin: 16px 0 -4px; }
+.jsup { margin-top: 0; text-align: left; }
+.jsup p { text-align: left; margin: 10px 2px 14px; }
+.jsh { display: flex; align-items: center; gap: 12px; }
+.jsh b { color: var(--jg); font-size: 16px; }
+.jsi { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 14px; background: #E8F0EE; color: var(--jg); display: grid; place-items: center; }

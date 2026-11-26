@@ -1,8 +1,8 @@
 /* Shop POS (Alla Aamin Pharmacy) — service worker: keeps the app working offline.
    IMPORTANT: change VERSION on every release so phones download the new files. */
-const VERSION = 'aam-v1.0.0';
-const SHELL = ['./', 'index.html', 'app.css?v=1.0.0', 'config.js?v=1.0.0', 'i18n.js?v=1.0.0', 'guide.js?v=1.0.0', 'app.js?v=1.0.0', 'screens.js?v=1.0.0',
-  'manifest.json', 'icons/logo.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.png', 'icons/apple-touch-icon.png', 'icons/app-qr.png', 'icons/jaahuur-mark.png', 'icons/jaahuur-mark-light.png', 'icons/founder.jpg'];
+const VERSION = 'aam-v1.0.1';
+const SHELL = ['./', 'index.html', 'app.css?v=1.0.1', 'config.js?v=1.0.1', 'i18n.js?v=1.0.1', 'guide.js?v=1.0.1', 'app.js?v=1.0.1', 'screens.js?v=1.0.1',
+  'manifest.json', 'icons/logo.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.png', 'icons/apple-touch-icon.png', 'icons/app-qr.png', 'icons/jaahuur-mark.png', 'icons/jaahuur-mark-light.png', 'icons/founder.jpg', 'icons/team-omar.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

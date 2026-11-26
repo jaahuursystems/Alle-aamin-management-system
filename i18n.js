@@ -1054,5 +1054,11 @@ window.SO = {
   "New medicine": "Daawo cusub",
   "Medicines": "Daawooyinka",
   "Prices, batches, expiry dates, import": "Qiimaha, dufcadaha, taariikhda dhacitaanka, soo gelin",
-  "TABLET": "KINIIN"
+  "TABLET": "KINIIN",
+  "NEW CLIENTS": "MACAAMIIL CUSUB",
+  "OUR CLIENTS": "MACAAMIISHAYADA",
+  "Already using a system from us?": "Ma isticmaashaa system aan kuu samaynay?",
+  "Questions, feedback, a problem to fix, or want to add more to your system? Contact us on {p} — we are here to help.": "Su'aal, talo, cilad la hagaajinayo, ama ma rabtaa in systemkaaga la sii ballaadhiyo? Nagala soo xiriir {p} — waan kuu diyaar nahay.",
+  "WhatsApp support": "WhatsApp caawimaad",
+  "Hello Jaahuur & Co., this is {app}. I have a question / feedback about our system.": "Salaan Jaahuur & Co., waxaan ahay {app}. Su'aal / talo ayaan ka qabaa systemkayaga."
 };
